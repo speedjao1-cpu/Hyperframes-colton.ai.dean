@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한백정밀 | 도면에서 납품까지 정밀가공 견적</title>
+<meta name="description" content="도면을 보내주시면 가공 가능 여부, 원가, 납기를 검토해 견적을 드립니다. 시제품 1개부터 양산까지 한백정밀.">
+<style>
+:root{
+  --bg:#f6f7f9; --card:#ffffff; --ink:#14202e; --sub:#566474; --line:#dde2e8;
+  --brand:#12355b; --brand-d:#0b2440; --accent:#e8590c; --ok:#1c7c54;
+  --radius:14px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e141b; --card:#161e28; --ink:#e8edf2; --sub:#9aa7b5; --line:#263140;
+    --brand:#5b9bd8; --brand-d:#0b2440; --accent:#ff8a4c; --ok:#4cc38a;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Noto Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;line-height:1.65;word-break:keep-all}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.5px;text-decoration:none}
+.logo b{color:var(--accent)}
+nav a{margin-left:18px;font-size:14px;color:var(--sub);text-decoration:none}
+nav a:hover{color:var(--ink)}
+.btn{display:inline-block;background:var(--accent);color:#fff;border:0;border-radius:10px;padding:13px 22px;font-size:16px;font-weight:700;text-decoration:none;cursor:pointer}
+.btn.line{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.hero{padding:64px 0 48px;display:grid;gap:32px;grid-template-columns:1.1fr .9fr;align-items:center}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.2;margin:0 0 14px;letter-spacing:-1px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{color:var(--sub);font-size:17px;margin:0 0 24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:4px 12px;color:var(--sub);background:var(--card)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.panel h3{margin:0 0 12px;font-size:15px;color:var(--sub);font-weight:600}
+.spec{width:100%;border-collapse:collapse;font-size:14px}
+.spec td{padding:8px 0;border-bottom:1px dashed var(--line)}
+.spec td:first-child{color:var(--sub);width:34%}
+.note{font-size:12px;color:var(--sub);margin-top:10px}
+section{padding:56px 0}
+section h2{font-size:clamp(24px,3.5vw,32px);margin:0 0 8px;letter-spacing:-.5px}
+section .lead{color:var(--sub);margin:0 0 28px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card h4{margin:0 0 6px;font-size:17px}
+.card p{margin:0;color:var(--sub);font-size:14px}
+.steps{counter-reset:s;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;position:relative}
+.step::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;font-size:14px;margin-bottom:8px}
+.step b{display:block}
+.step span{font-size:13px;color:var(--sub)}
+.band{background:var(--brand-d);color:#fff}
+.band .lead{color:#b9c7d6}
+.band .card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
+.band .card p{color:#b9c7d6}
+form{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+form .full{grid-column:1/-1}
+label{font-size:13px;color:var(--sub);display:block;margin-bottom:4px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+textarea{min-height:96px;resize:vertical}
+.hint{font-size:12px;color:var(--sub)}
+footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--sub);font-size:13px}
+footer .row{display:flex;flex-wrap:wrap;gap:6px 24px}
+.ph{background:color-mix(in srgb,var(--accent) 16%,transparent);padding:0 4px;border-radius:4px}
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr;padding-top:36px}
+  form{grid-template-columns:1fr}
+  nav a:not(.btn){display:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">한백<b>정밀</b></a>
+    <nav>
+      <a href="#process">가공 공정</a>
+      <a href="#flow">진행 절차</a>
+      <a href="#quality">품질 관리</a>
+      <a href="#proto">시제품·양산</a>
+      <a class="btn" href="#quote" style="padding:8px 16px;font-size:14px;color:#fff">견적 요청</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap hero">
+  <div>
+    <h1>도면에서 납품까지,<br><em>가공 가능 여부부터</em> 정확히 검토합니다</h1>
+    <p>도면(STEP·STP·DWG·PDF)을 보내주시면 가공성, 원가, 납기를 함께 검토해 견적을 드립니다. 시제품 1개부터 양산 반복 생산까지 한백정밀이 책임집니다.</p>
+    <a class="btn" href="#quote">견적 요청하기</a>
+    <a class="btn line" href="#process" style="margin-left:6px">가공 공정 보기</a>
+    <div class="chips">
+      <span class="chip">1개부터 제작</span>
+      <span class="chip">공차·재질 검토</span>
+      <span class="chip">검사 성적서 대응</span>
+      <span class="chip">반복 발주 대응</span>
+    </div>
+  </div>
+  <div class="panel" aria-label="견적서 예시">
+    <h3>견적 검토 예시 (샘플)</h3>
+    <table class="spec">
+      <tr><td>도면</td><td>sample_plate.stp</td></tr>
+      <tr><td>가공 방식</td><td>MCT 가공</td></tr>
+      <tr><td>재질</td><td>AL6061-T6</td></tr>
+      <tr><td>크기</td><td>130 × 76 × 4 mm</td></tr>
+      <tr><td>수량</td><td>1 EA</td></tr>
+      <tr><td>검토 의견</td><td>치공구 적용 시 평탄도 확보 용이</td></tr>
+    </table>
+    <p class="note">※ 화면 구성을 보여드리기 위한 샘플이며 실제 단가가 아닙니다. 견적은 도면 검토 후 확정됩니다.</p>
+  </div>
+</div>
+
+<section id="process">
+  <div class="wrap">
+    <h2>가공 공정</h2>
+    <p class="lead">도면 형상과 공차에 맞는 공정을 선정합니다. <span class="ph">[보유 설비·외주 협력 공정은 실제 기준으로 수정]</span></p>
+    <div class="grid">
+      <div class="card"><h4>MCT 가공</h4><p>복합 형상 정밀 절삭. 알루미늄, 스틸, 스테인리스 등 다양한 재질 대응.</p></div>
+      <div class="card"><h4>선삭 (CNC 선반)</h4><p>샤프트, 부싱, 플랜지 등 회전체 부품. 동심도 관리.</p></div>
+      <div class="card"><h4>연마</h4><p>평면·원통 연마로 정밀 치수 및 표면 거칠기 확보.</p></div>
+      <div class="card"><h4>와이어컷·방전</h4><p>경질 소재, 미세 형상, 날카로운 내측 코너 가공.</p></div>
+      <div class="card"><h4>브로칭</h4><p>키홈, 스플라인 등 내경 형상 가공.</p></div>
+      <div class="card"><h4>후처리</h4><p>열처리(침탄·질화), 도금, 양극산화 등 협력 공정 연계.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="flow" style="padding-top:0">
+  <div class="wrap">
+    <h2>진행 절차</h2>
+    <p class="lead">견적 단계에서 리스크를 먼저 짚어, 가공 후 재작업을 줄입니다.</p>
+    <div class="steps">
+      <div class="step"><b>도면 접수</b><span>도면·수량·재질·희망 납기 전달</span></div>
+      <div class="step"><b>도면 검토</b><span>가공성·공차·원가 영향 검토</span></div>
+      <div class="step"><b>견적 확정</b><span>대안 공정이 있으면 함께 제안</span></div>
+      <div class="step"><b>제작</b><span>공정 관리 및 중간 검사</span></div>
+      <div class="step"><b>검사·출하</b><span>치수 검사 후 포장·납품</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="quality" class="band">
+  <div class="wrap">
+    <h2>품질 관리</h2>
+    <p class="lead">공차 관리는 가공 전 도면 검토에서 시작됩니다. <span class="ph">[보유 측정기·인증(ISO 등)은 실제 기준으로 수정]</span></p>
+    <div class="grid">
+      <div class="card"><h4>기하공차 검토</h4><p>동심도, 직각도, 평행도 등 기하공차 항목별 가공 가능 여부를 사전 확인합니다.</p></div>
+      <div class="card"><h4>치수 검사</h4><p>3차원 측정 등 도면 요구에 맞는 검사 방법 적용. 성적서 요청 시 제공.</p></div>
+      <div class="card"><h4>재작업 리스크 관리</h4><p>박판 변형, 깊은 포켓 등 문제 형상은 치공구 적용과 공정 순서로 대응합니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="proto">
+  <div class="wrap">
+    <h2>시제품에서 양산까지</h2>
+    <p class="lead">시제품 결과를 바탕으로 양산성 검토까지 이어집니다.</p>
+    <div class="grid">
+      <div class="card"><h4>1. 시제품 제작</h4><p>1개부터 제작. 일정이 정해진 프로젝트는 납기를 협의합니다.</p></div>
+      <div class="card"><h4>2. 테스트·개선</h4><p>테스트 결과에 따라 형상·공차를 조정하여 재제작합니다.</p></div>
+      <div class="card"><h4>3. 양산성 검토</h4><p>재질, 공차, 공정, 원가를 검토해 공정 개선과 원가 절감 방안을 제안합니다.</p></div>
+      <div class="card"><h4>4. 양산·반복 발주</h4><p>수량·납기별 견적, 치공구 적용으로 반복 생산 품질을 안정화합니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="quote" style="background:var(--card);border-top:1px solid var(--line)">
+  <div class="wrap" style="max-width:760px">
+    <h2>견적 요청</h2>
+    <p class="lead">작성하신 내용으로 이메일이 열립니다. 도면 파일은 메일에 직접 첨부해 주세요.</p>
+    <form id="qf">
+      <div><label for="co">회사/학교/팀명</label><input id="co" required></div>
+      <div><label for="nm">담당자</label><input id="nm" required></div>
+      <div><label for="tel">연락처</label><input id="tel" type="tel" required></div>
+      <div><label for="em">이메일</label><input id="em" type="email" required></div>
+      <div><label for="mat">재질</label>
+        <select id="mat"><option>미정/상담</option><option>AL6061</option><option>AL7075</option><option>SUS304</option><option>SUS316</option><option>S45C</option><option>SCM440</option><option>기타(요청사항 기재)</option></select></div>
+      <div><label for="qty">수량</label><input id="qty" type="number" min="1" value="1"></div>
+      <div><label for="due">희망 납기</label><input id="due" type="date"></div>
+      <div><label for="use">용도</label>
+        <select id="use"><option>시제품</option><option>소량 제작</option><option>양산 검토</option><option>캡스톤·대회</option></select></div>
+      <div class="full"><label for="msg">요청사항 (공차, 표면처리, 열처리, 검사 성적서 등)</label><textarea id="msg"></textarea></div>
+      <div class="full"><button class="btn" type="submit">견적 요청 메일 작성</button>
+        <p class="hint">도면은 STEP·STP·DWG·PDF 모두 가능합니다. 제출하신 도면은 견적 검토 목적으로만 사용합니다.</p></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <span><b>한백정밀</b></span>
+      <span>대표 <span class="ph">[대표자명]</span></span>
+      <span>사업자등록번호 <span class="ph">[000-00-00000]</span></span>
+    </div>
+    <div class="row" style="margin-top:6px">
+      <span>주소 <span class="ph">[사업장 주소]</span></span>
+      <span>전화 <span class="ph">[전화번호]</span></span>
+      <span>이메일 <span class="ph">[대표 이메일]</span></span>
+    </div>
+    <p style="margin-top:14px">© 한백정밀. 사이트 내 예시 금액·사진은 샘플입니다.</p>
+  </div>
+</footer>
+
+<script>
+// 견적 요청: 서버 없이 메일 작성 창을 엽니다. 수신 이메일을 실제 주소로 바꿔 주세요.
+var TO = "quote@example.com";
+document.getElementById("qf").addEventListener("submit", function(e){
+  e.preventDefault();
+  var g = function(id){ return document.getElementById(id).value || "-"; };
+  var body = [
+    "회사/팀: " + g("co"), "담당자: " + g("nm"), "연락처: " + g("tel"), "이메일: " + g("em"),
+    "재질: " + g("mat"), "수량: " + g("qty"), "희망 납기: " + g("due"), "용도: " + g("use"),
+    "", "요청사항:", g("msg"), "", "※ 도면 파일을 첨부해 주세요."
+  ].join("\n");
+  location.href = "mailto:" + TO + "?subject=" + encodeURIComponent("[견적요청] " + g("co")) +
+                  "&body=" + encodeURIComponent(body);
+});
+</script>
+</body>
+</html>
